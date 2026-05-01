@@ -26,6 +26,3 @@ Made to impress clients, recruiters, fellow devs, and anyone who appreciates whe
 No frameworks. No build step. Just raw, dripping luxury.
 
 Enjoy the drop.
-```
-
-Copy the HTML into a file called `index.html` and open it. Everything works out of the box — the remix logic, the visuals, the interactions. It’s all there. No explanations needed. Just pure vibe.
