@@ -11,8 +11,6 @@
     :root {
       --velvet: #9f2a6e;
       --gold: #f4c95d;
-      --deep: #0a0a0a;
-      --glass: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -25,22 +23,8 @@
       font-family: 'Inter', system-ui, sans-serif;
       background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #0f001a 100%);
       color: #eee;
-      overflow-x: hidden;
       min-height: 100vh;
-      position: relative;
-    }
-
-    .bg-particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(159, 42, 110, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(244, 201, 93, 0.12) 0%, transparent 50%);
+      overflow-x: hidden;
     }
 
     header {
@@ -50,9 +34,9 @@
       right: 0;
       z-index: 1000;
       backdrop-filter: blur(20px);
-      background: rgba(10, 10, 10, 0.7);
-      border-bottom: 1px solid rgba(244, 201, 93, 0.2);
-      padding: 1.2rem 5%;
+      background: rgba(10, 10, 10, 0.9);
+      border-bottom: 1px solid rgba(244, 201, 93, 0.25);
+      padding: 1.5rem 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -60,7 +44,7 @@
 
     .logo {
       font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
+      font-size: 2.3rem;
       font-weight: 700;
       letter-spacing: -2px;
       background: linear-gradient(90deg, var(--velvet), var(--gold));
@@ -69,181 +53,101 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .logo i {
-      color: var(--gold);
+      text-decoration: none;
     }
 
     nav a {
-      color: #ccc;
+      color: #ddd;
       text-decoration: none;
-      margin-left: 2.5rem;
       font-weight: 500;
-      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      margin-left: 2.5rem;
+      transition: color 0.3s ease;
     }
 
     nav a:hover {
       color: var(--gold);
-      transform: translateY(-2px);
     }
 
     .hero {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      z-index: 2;
       text-align: center;
-      padding: 0 5%;
-    }
-
-    .hero-content {
-      max-width: 920px;
+      padding: 120px 5% 80px;
+      position: relative;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3.8rem, 8vw, 7.2rem);
+      font-size: clamp(4rem, 8.5vw, 7.5rem);
       line-height: 1.05;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(90deg, #fff, var(--gold), #fff);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #fff, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       font-size: 1.35rem;
-      color: #bbb;
-      max-width: 620px;
+      max-width: 680px;
       margin: 0 auto 3rem;
-      font-weight: 300;
+      color: #ccc;
     }
 
     .cta-button {
       background: linear-gradient(90deg, var(--velvet), #c33a8a);
       color: white;
       border: none;
-      padding: 18px 52px;
-      font-size: 1.15rem;
+      padding: 20px 58px;
+      font-size: 1.2rem;
       font-weight: 600;
       border-radius: 9999px;
       cursor: pointer;
-      box-shadow: 0 10px 40px -10px rgba(159, 42, 110, 0.6);
-      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
+      transition: all 0.4s ease;
     }
 
     .cta-button:hover {
-      transform: translateY(-6px) scale(1.04);
-      box-shadow: 0 20px 60px -15px rgba(159, 42, 110, 0.8);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(159, 42, 110, 0.5);
     }
 
     .main-container {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 140px 5% 80px;
-      position: relative;
-      z-index: 10;
+      padding: 40px 5% 100px;
     }
 
     .upload-zone {
-      background: var(--glass);
+      background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(24px);
-      border: 2px dashed rgba(244, 201, 93, 0.4);
+      border: 2px dashed rgba(244, 201, 93, 0.5);
       border-radius: 28px;
-      padding: 80px 40px;
+      padding: 100px 40px;
       text-align: center;
       transition: all 0.4s ease;
-      margin-bottom: 60px;
     }
 
     .upload-zone:hover {
       border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .upload-zone i {
-      font-size: 4.5rem;
-      color: var(--gold);
-      margin-bottom: 20px;
-      opacity: 0.9;
-    }
-
-    .playlists-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 24px;
-      margin-bottom: 80px;
-    }
-
-    .playlist-card {
-      background: rgba(20, 20, 30, 0.85);
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(244, 201, 93, 0.15);
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .playlist-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 70px -20px rgba(159, 42, 110, 0.5);
-    }
-
-    .playlist-header {
-      height: 180px;
-      background: linear-gradient(45deg, #3a0a2b, #1a0033);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .playlist-header::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.6));
-    }
-
-    .card-body {
-      padding: 28px;
-    }
-
-    .track-list {
-      max-height: 260px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--velvet) transparent;
-    }
-
-    .track-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .controls {
       display: flex;
-      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 40px;
+      gap: 16px;
+      margin: 50px 0;
     }
 
     .control-btn {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ddd;
-      padding: 14px 32px;
+      padding: 14px 34px;
       border-radius: 9999px;
-      font-weight: 500;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.3s ease;
     }
 
     .control-btn.active,
@@ -253,47 +157,46 @@
       color: white;
     }
 
+    .playlists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 28px;
+      margin-bottom: 80px;
+    }
+
+    .playlist-card {
+      background: rgba(25, 25, 35, 0.95);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 201, 93, 0.15);
+      transition: transform 0.4s ease;
+    }
+
+    .playlist-card:hover {
+      transform: translateY(-12px);
+    }
+
     #schedule {
-      background: rgba(10, 10, 20, 0.95);
+      background: rgba(15, 15, 28, 0.95);
       border-radius: 28px;
-      padding: 40px;
-      border: 1px solid rgba(244, 201, 93, 0.2);
+      padding: 50px;
+      border: 1px solid rgba(244, 201, 93, 0.25);
+      display: none;
     }
 
     .schedule-slot {
       display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 30px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .slot-number {
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
+      font-size: 2.8rem;
       color: var(--gold);
-      width: 60px;
-    }
-
-    .now-playing {
-      animation: pulse 2s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from {
-        opacity: 0.85;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    .footer {
-      text-align: center;
-      padding: 60px 20px 40px;
-      color: #666;
-      font-size: 0.9rem;
+      width: 80px;
     }
 
     canvas#visualizer {
@@ -301,50 +204,56 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 180px;
+      height: 140px;
       z-index: 5;
-      opacity: 0.35;
+      opacity: 0.25;
       pointer-events: none;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 80px 20px;
+      color: #666;
+      font-size: 0.95rem;
     }
   </style>
 </head>
 
 <body>
-  <div class="bg-particles"></div>
   <canvas id="visualizer"></canvas>
 
   <header>
-    <div class="logo">
-      <i class="fas fa-gem"></i>
-      VELVET•REMIX
-    </div>
+    <a href="#" class="logo">
+      <i class="fas fa-gem"></i> VELVET•REMIX
+    </a>
     <nav>
-      <a href="#">Forge</a>
-      <a href="#">Collections</a>
-      <a href="#">Luxe Drops</a>
-      <a href="#">Studio</a>
+      <a href="#" onclick="navClick(this)">Forge</a>
+      <a href="#" onclick="navClick(this)">Collections</a>
+      <a href="#" onclick="navClick(this)">Luxe Drops</a>
+      <a href="#" onclick="navClick(this)">Studio</a>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="hero-content">
+    <div>
       <h1>Where playlists become<br>midnight legends.</h1>
       <p>Drop your listeners' raw desires. Our engine sculpts them into one velvet-smooth broadcast that hits every heartbeat at 120 BPM.</p>
       <button onclick="startForge()" class="cta-button">
-        <i class="fas fa-sparkles"></i>
-        IGNITE THE REMIX
+        <i class="fas fa-sparkles"></i> IGNITE THE REMIX
       </button>
     </div>
   </section>
 
   <div class="main-container">
     <div class="upload-zone" id="dropzone">
-      <i class="fas fa-cloud-upload-alt"></i>
-      <h2 style="margin-bottom:12px; font-family:'Playfair Display',serif;">Drop multiple playlists here</h2>
-      <p style="color:#999; max-width:420px; margin:0 auto;">JSON • Spotify export • Apple Music • Raw listener votes. We accept chaos.</p>
-      <input type="file" id="fileInput" multiple accept=".json" style="display:none;">
-      <button onclick="document.getElementById('fileInput').click()" style="margin-top:28px; background:transparent; border:1px solid #f4c95d; color:#f4c95d; padding:12px 36px; border-radius:9999px; cursor:pointer;">
-        Browse files
+      <i class="fas fa-cloud-upload-alt" style="font-size: 5.5rem; color: var(--gold); margin-bottom: 24px;"></i>
+      <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 12px;">Drop multiple playlists here</h2>
+      <p style="color: #bbb; max-width: 480px; margin: 0 auto 32px;">
+        JSON • Spotify export • Apple Music • Raw listener votes
+      </p>
+      <input type="file" id="fileInput" multiple accept=".json" style="display: none;">
+      <button onclick="document.getElementById('fileInput').click()" style="background: transparent; border: 2px solid var(--gold); color: var(--gold); padding: 14px 40px; border-radius: 9999px; cursor: pointer;">
+        BROWSE FILES
       </button>
     </div>
 
@@ -352,29 +261,27 @@
       <button onclick="setQuota(2)" class="control-btn active" id="quota2">Max 2 per artist</button>
       <button onclick="setQuota(3)" class="control-btn" id="quota3">Max 3 per artist</button>
       <button onclick="setQuota(4)" class="control-btn" id="quota4">Max 4 per artist</button>
-      <button onclick="runRemix()" style="margin-left:auto; background:linear-gradient(90deg,#f4c95d,#ffeb99); color:#111; font-weight:700;">
-        <i class="fas fa-wand-magic-sparkles"></i> RUN THE FORGE
+      <button onclick="runRemix()" style="margin-left: auto; background: linear-gradient(90deg, var(--gold), #ffeb99); color: #111; font-weight: 700; padding: 16px 52px;">
+        RUN THE FORGE
       </button>
     </div>
 
-    <div class="playlists-grid" id="playlistsGrid">
-      <!-- Populated by JS -->
-    </div>
+    <div class="playlists-grid" id="playlistsGrid"></div>
 
-    <div id="schedule" style="display:none;">
-      <h2 style="margin-bottom:32px; font-family:'Playfair Display',serif; font-size:2.1rem; color:var(--gold);">Final Broadcast Schedule</h2>
+    <div id="schedule">
+      <h2 style="margin-bottom: 32px; font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--gold);">Final Broadcast Schedule</h2>
       <div id="scheduleList"></div>
     </div>
   </div>
 
   <div class="footer">
-    <p>VELVET•REMIX • Handcrafted for those who demand sonic perfection • 2026</p>
+    <p>VELVET•REMIX • 2026 • Built to impress</p>
   </div>
 
   <script>
-    // Core remix engine - straight from the lab, battle-tested
     let currentPlaylists = [];
     let maxPerArtist = 2;
+    let canvas, ctx, animFrame;
     const examplePlaylists = [
       [{
           trackId: "t1",
@@ -414,10 +321,10 @@
         }
       ]
     ];
-
+    // === CORE REMIX ENGINE ===
     function flattenPlaylists(playlists) {
       if (!Array.isArray(playlists)) return [];
-      let flat = [];
+      const flat = [];
       for (let p = 0; p < playlists.length; p++) {
         if (!Array.isArray(playlists[p])) continue;
         for (let t = 0; t < playlists[p].length; t++) {
@@ -463,38 +370,36 @@
         trackId: t.trackId,
         title: t.title,
         artist: t.artist,
-        score: t.score
+        score: Math.round(t.score || 0)
       }));
     }
 
     function remixPlaylist(playlists, maxPer) {
-      let step1 = flattenPlaylists(playlists);
-      let step2 = scoreTracks(step1);
-      let step3 = dedupeTracks(step2);
-      let step4 = enforceArtistQuota(step3, maxPer);
-      return buildSchedule(step4);
+      return buildSchedule(
+        enforceArtistQuota(
+          dedupeTracks(scoreTracks(flattenPlaylists(playlists))),
+          maxPer
+        )
+      );
     }
-    // UI Rendering
+    // === UI FUNCTIONS ===
     function renderPlaylists() {
       const grid = document.getElementById('playlistsGrid');
       grid.innerHTML = '';
-      currentPlaylists.forEach((pl, idx) => {
+      currentPlaylists.forEach((playlist, i) => {
         const card = document.createElement('div');
         card.className = 'playlist-card';
         card.innerHTML = `
-                    <div class="playlist-header">
-                        <h3 style="color:white; z-index:2; font-size:1.4rem;">Listener ${idx+1}</h3>
+                    <div style="height:170px;background:linear-gradient(45deg,#3a0a2b,#1a0033);display:flex;align-items:center;justify-content:center;">
+                        <h3 style="color:white;font-size:1.45rem;">Listener ${i+1}</h3>
                     </div>
-                    <div class="card-body">
-                        <div class="track-list">
-                            ${pl.slice(0,5).map(t => `
-                                <div class="track-item">
-                                    <div>${t.title} <span style="color:#888">• ${t.artist}</span></div>
-                                    <div style="color:var(--gold)">${t.votes} votes</div>
-                                </div>
-                            `).join('')}
-                            ${pl.length > 5 ? `<div style="text-align:center; color:#666; padding:8px 0;">+${pl.length-5} more</div>` : ''}
-                        </div>
+                    <div style="padding:24px;">
+                        ${playlist.slice(0,5).map(track => `
+                            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:0.95rem;">
+                                <div>${track.title} <span style="color:#888">• ${track.artist}</span></div>
+                                <div style="color:var(--gold)">${track.votes}</div>
+                            </div>
+                        `).join('')}
                     </div>
                 `;
         grid.appendChild(card);
@@ -506,23 +411,26 @@
         currentPlaylists = JSON.parse(JSON.stringify(examplePlaylists));
         renderPlaylists();
       }
-      const finalSchedule = remixPlaylist(currentPlaylists, maxPerArtist);
-      const container = document.getElementById('schedule');
-      container.style.display = 'block';
-      const list = document.getElementById('scheduleList');
-      list.innerHTML = finalSchedule.map(slot => `
-                <div class="schedule-slot ${slot.slot === 1 ? 'now-playing' : ''}">
+      const schedule = remixPlaylist(currentPlaylists, maxPerArtist);
+      const scheduleEl = document.getElementById('schedule');
+      const listEl = document.getElementById('scheduleList');
+      listEl.innerHTML = schedule.map(slot => `
+                <div class="schedule-slot">
                     <div class="slot-number">${slot.slot}</div>
                     <div style="flex:1">
                         <div style="font-weight:600;">${slot.title}</div>
-                        <div style="color:#999; font-size:0.95rem;">${slot.artist}</div>
+                        <div style="color:#aaa;">${slot.artist}</div>
                     </div>
-                    <div style="text-align:right; color:#888;">
-                        <small>Score</small><br>
-                        <strong style="color:var(--gold)">${slot.score}</strong>
+                    <div style="text-align:right; color:var(--gold);">
+                        <small>SCORE</small><br>
+                        <strong>${slot.score}</strong>
                     </div>
                 </div>
             `).join('');
+      scheduleEl.style.display = 'block';
+      scheduleEl.scrollIntoView({
+        behavior: 'smooth'
+      });
       triggerVisualizer();
     }
 
@@ -533,95 +441,75 @@
     }
 
     function startForge() {
-      document.getElementById('dropzone').scrollIntoView({
+      document.querySelector('.main-container').scrollIntoView({
         behavior: 'smooth'
       });
     }
-    // File handling
-    document.getElementById('fileInput').addEventListener('change', e => {
-      const files = e.target.files;
-      if (files.length === 0) return;
-      Array.from(files).forEach(file => {
+
+    function navClick(el) {
+      const text = el.textContent;
+      alert(`🖤 ${text} section coming soon in the full build.`);
+    }
+    // === FILE HANDLING ===
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      if (!e.target.files.length) return;
+      Array.from(e.target.files).forEach(file => {
         const reader = new FileReader();
-        reader.onload = ev => {
+        reader.onload = (ev) => {
           try {
             const data = JSON.parse(ev.target.result);
-            if (Array.isArray(data)) {
-              currentPlaylists.push(data);
-            } else if (data.playlists) {
-              currentPlaylists = currentPlaylists.concat(data.playlists);
-            }
+            if (Array.isArray(data)) currentPlaylists.push(data);
             renderPlaylists();
           } catch (err) {
-            console.log("Couldn't parse that one. Still sexy though.");
+            console.log("Failed to parse file");
           }
         };
         reader.readAsText(file);
       });
     });
-    // Drag & drop
+    // Drag & Drop
     const dropzone = document.getElementById('dropzone');
-    dropzone.addEventListener('dragover', e => {
+    dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.style.borderColor = '#f4c95d';
-      dropzone.style.background = 'rgba(244,201,93,0.08)';
+      dropzone.style.borderColor = 'var(--gold)';
     });
     dropzone.addEventListener('dragleave', () => {
-      dropzone.style.borderColor = 'rgba(244, 201, 93, 0.4)';
-      dropzone.style.background = '';
+      dropzone.style.borderColor = 'rgba(244, 201, 93, 0.5)';
     });
-    dropzone.addEventListener('drop', e => {
+    dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.style.borderColor = 'rgba(244, 201, 93, 0.4)';
-      dropzone.style.background = '';
-      // For demo we just add example again
+      dropzone.style.borderColor = 'rgba(244, 201, 93, 0.5)';
       currentPlaylists = currentPlaylists.concat(JSON.parse(JSON.stringify(examplePlaylists)));
       renderPlaylists();
     });
-    // Audio visualizer - pure eye candy
-    let canvas, ctx;
-
+    // === VISUALIZER ===
     function triggerVisualizer() {
-      if (!canvas) {
-        canvas = document.getElementById('visualizer');
-        ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = 180;
-      }
-      let bars = 128;
-      let time = 0;
+      if (animFrame) cancelAnimationFrame(animFrame);
+      canvas = document.getElementById('visualizer');
+      ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = 140;
+      let t = 0;
 
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const barWidth = canvas.width / bars;
-        for (let i = 0; i < bars; i++) {
-          const height = Math.sin(time + i * 0.2) * 40 + 65 + Math.random() * 35;
-          const hue = 280 + Math.sin(time * 0.8 + i) * 40;
-          ctx.fillStyle = `hsla(${hue}, 88%, 68%, 0.65)`;
-          ctx.fillRect(i * barWidth, canvas.height - height, barWidth * 0.7, height);
+        const barCount = 92;
+        const barWidth = canvas.width / barCount;
+        for (let i = 0; i < barCount; i++) {
+          const height = 45 + Math.sin(t * 0.1 + i * 0.25) * 38 + Math.random() * 22;
+          ctx.fillStyle = `hsla(310, 85%, 65%, 0.55)`;
+          ctx.fillRect(i * barWidth, canvas.height - height, barWidth * 0.68, height);
         }
-        time += 0.12;
-        requestAnimationFrame(draw);
+        t += 0.25;
+        animFrame = requestAnimationFrame(draw);
       }
       draw();
     }
-    // Keyboard luxury
-    document.addEventListener('keydown', e => {
-      if (e.key === "Enter" && document.getElementById('schedule').style.display === 'block') {
-        alert("🔥 Broadcast locked in. The dancefloor is yours.");
-      }
-    });
-    // Boot it up
+    // Init
     window.onload = () => {
-      // Seed with one playlist for instant wow
       currentPlaylists = [examplePlaylists[0]];
       renderPlaylists();
-      // Subtle pulse on logo
-      setTimeout(() => {
-        console.log('%cVELVET•REMIX online. The algorithm is dripping.', 'color:#f4c95d; font-family:monospace');
-      }, 1800);
     };
-    // Resize handler for visualizer
     window.addEventListener('resize', () => {
       if (canvas) canvas.width = window.innerWidth;
     });
